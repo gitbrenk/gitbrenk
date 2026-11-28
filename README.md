@@ -1,7 +1,7 @@
 - 👋 Hi, I’m @gitbrenk
 - 👀 I’m interested in AI and maachine learning
-- 🌱 I’m currently learning Python and hot to run my own OpenSource GPT and StableDiffusion
-- 💞️ I’m looking to collaborate on what models are suitable for running GPT and stableDiffusion on my PC with nVidia RTX 3090 card
+- 🌱 I’m currently building applications with vibe coding
+- 💞️ I’m looking to collaborate on what models are suitable for running AI Projects on my PC with nVidia RTX 5090 card
 - 📫 How to reach me ... drop me a message on Github
 
 <!---
