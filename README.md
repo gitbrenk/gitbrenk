@@ -1,7 +1,7 @@
 - 👋 Hi, I’m @gitbrenk
 - 👀 I’m interested in AI and machine learning
 - 🌱 I’m currently building applications with vibe coding
-- 💞️ I’m looking to collaborate on what models are suitable for running AI Projects on my PC with nVidia RTX 5090 card
+- 💞️ I’m looking to collaborate on running AI Projects on my PC with nVidia RTX 5090 card
 - 📫 How to reach me ... drop me a message on Github
 
 <!---
