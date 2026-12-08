@@ -1,0 +1,35 @@
+Local AI Model for Claude Code
+
+Qwen3.8-27B is the best overall local model for running Claude Code on consumer hardware, while Qwen3.6 35B-A3B (or Qwen3-Coder-30B-A3B) is the best choice if you prioritize fast token generation. [1] (https://medium.com/data-science-collective/the-best-local-model-to-run-inside-claude-code-in-2026-and-the-jobs-it-still-cant-do-4148820afc46), [2] (https://aventail.co.uk/guides/best-local-llms-for-coding), [3] (https://modelfit.io/tools/claude-code/)
+Because Claude Code sends roughly 30,000 tokens of system prompts and tool definitions before your first message, any local model you pick must natively support tool calling and handle a 64K+ context window without running out of memory. [1] (https://techzei.com/claude-code-ollama-local-models/), [2] (https://medium.com/data-science-collective/the-best-local-model-to-run-inside-claude-code-in-2026-and-the-jobs-it-still-cant-do-4148820afc46)
+
+Top Ollama Models by Hardware Tier
+
+Choose the model that fits comfortably inside your VRAM or Apple Silicon unified memory while leaving 20% to 30% headroom for the context cache: [1] (https://benchlm.ai/best/ollama-models)
+
+Hardware Memory	Recommended Model	Architecture	Key Strengths & Trade-offs
+16 GB	gpt-oss:20b or Qwen2.5-Coder 14B	Dense / MoE	Fits tight memory budgets. Reliable tool calling for single-file edits, though weaker at multi-file planning.
+24 GB – 32 GB	Qwen3.8-27B	Dense (18 GB)	Best overall accuracy. Uses all 27B parameters per token for strong reasoning and 256K context. Slower initial prompt processing.
+24 GB – 32 GB	Qwen3.6 35B-A3B	MoE (3B active)	Best for speed. Activates only 3B parameters per word, making it very snappy on Macs while keeping strong tool reliability.
+64 GB+	Qwen3-Coder-Next or gpt-oss:120b	Large MoE / Dense	Handles massive repositories and long agentic loops with minimal context degradation.
+
+
+How to Launch Claude Code with Ollama
+
+Ollama natively supports Claude Code via its Anthropic-compatible API and built-in launcher. [1] (https://docs.ollama.com/integrations/claude-code), [2] (https://localaimaster.com/blog/ollama-launch-local-coding-agents)
+• Pull your chosen model. Download the weights first using ollama pull qwen3.8:27b (or your preferred tag). [1] (https://aventail.co.uk/guides/best-local-llms-for-coding), [2] (https://benchlm.ai/best/ollama-models)
+• Increase the context window. Set Ollama's context length (OLLAMA_CONTEXT_LENGTH) to at least 64000 tokens in your settings or environment variables, as Claude Code breaks if truncated to Ollama's default 4K–8K window. [1] (https://www.linkedin.com/posts/ronnie-sheer_generativeai-localllm-ollama-activity-7419745470161489920-0Z0l), [2] (https://techzei.com/claude-code-ollama-local-models/)
+• Launch directly through Ollama. Run ollama launch claude --model qwen3.8:27b in your terminal to automatically configure the local endpoint and start the agent. [1] (https://localaimaster.com/blog/ollama-launch-local-coding-agents)
+• Expect a slow first reply. On Macs and mid-range GPUs, the very first prompt in a session can take 30+ seconds to ingest Claude Code's massive system prompt. Subsequent turns in the same session will be much faster once the KV cache is warm. [1] (https://medium.com/data-science-collective/the-best-local-model-to-run-inside-claude-code-in-2026-and-the-jobs-it-still-cant-do-4148820afc46)
+For more details on official integration flags, check the Ollama Claude Code Documentation. [1] (https://docs.ollama.com/integrations/claude-code)
+If you'd like, let me know:
+• Your system specs (GPU VRAM or Apple Silicon chip and RAM)
+• The languages or codebase size you mostly work with
+I can give you the exact Ollama pull tag and context window settings optimized for your machine.
+SponsoredTo learn more about setting up and using local AI models with Claude Code, explore these guides.
+DataCamp
+Using Claude Code With Ollama Local Models | DataCamp
+Practice and improve your skills with tutorials on artificial intelligence.
+YouMind
+Run Claude Code Locally for Free: Private AI Coding Guide - Run Claude Code with Ollama
+No API costs, no cloud data sharing. Step-by-step guide for developers
