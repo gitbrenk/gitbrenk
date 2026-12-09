@@ -14,7 +14,7 @@ Hardware Memory	Recommended Model	Architecture	Key Strengths & Trade-offs
 64 GB+	Qwen3-Coder-Next or gpt-oss:120b	Large MoE / Dense	Handles massive repositories and long agentic loops with minimal context degradation.
 
 
-How to Launch Claude Code with Ollama
+### How to Launch Claude Code with Ollama
 
 Ollama natively supports Claude Code via its Anthropic-compatible API and built-in launcher. [1] (https://docs.ollama.com/integrations/claude-code), [2] (https://localaimaster.com/blog/ollama-launch-local-coding-agents)
 • Pull your chosen model. Download the weights first using ollama pull qwen3.8:27b (or your preferred tag). [1] (https://aventail.co.uk/guides/best-local-llms-for-coding), [2] (https://benchlm.ai/best/ollama-models)
@@ -33,3 +33,68 @@ Practice and improve your skills with tutorials on artificial intelligence.
 YouMind
 Run Claude Code Locally for Free: Private AI Coding Guide - Run Claude Code with Ollama
 No API costs, no cloud data sharing. Step-by-step guide for developers
+
+### Ollama on Windows — Step by Step
+1. Install Ollama
+Go to https://ollama.com/download and grab the Windows installer.
+Run it. It'll install to C:\Users\<you>\AppData\Local\Programs\Ollama\.
+Open PowerShell and confirm:
+ollama --version
+2. Pull the model from Hugging Face
+Ollama can pull GGUF repos directly from HF:
+
+ollama pull hf.co/unsloth/Qwen3.6-35B-A3B-GGUF:Q4_K_M
+If the tag syntax gives you trouble, you can list available quants first:
+
+ollama pull hf.co/unsloth/Qwen3.6-35B-A3B-GGUF
+(it'll default to the recommended quant)
+
+Already downloaded the GGUF file manually? No problem — skip the pull and go to step 3b instead.
+
+3. Run it
+a) If you pulled via Ollama (easiest):
+
+ollama run hf.co/unsloth/Qwen3.6-35B-A3B-GGUF:Q4_K_M
+You'll drop straight into a chat prompt. Type a message, hit Enter, done.
+
+b) If you have the GGUF file locally (e.g. C:\models\qwen3.6-35b-a3b-Q4_K_M.gguf):
+Create a Modelfile (just a text file):
+
+FROM C:\models\qwen3.6-35b-a3b-Q4_K_M.gguf
+PARAMETER num_gpu 999
+PARAMETER num_ctx 16384
+Then:
+
+ollama create my-qwen -f Modelfile
+ollama run my-qwen
+4. (Optional) Start a background API server
+Instead of interactive chat, you can run it as a server on localhost:11434:
+
+ollama serve
+Then hit the API (OpenAI-compatible):
+
+curl http://localhost:11434/api/chat -d '{
+  "model": "hf.co/unsloth/Qwen3.6-35B-A3B-GGUF:Q4_K_M",
+  "messages": [{"role":"user","content":"Hello!"}],
+  "stream": true
+}'
+Any client that speaks OpenAI or Ollama API (Cherry Studio, Open WebUI, etc.) can connect to http://localhost:11434.
+
+5. Verify it's on the GPU
+# While the model is loaded, in another terminal:
+nvidia-smi
+You should see Ollama / the process using a chunk of your 5090's 32 GB.
+
+TL;DR if it all went smoothly:
+
+ollama pull hf.co/unsloth/Qwen3.6-35B-A3B-GGUF:Q4_K_M
+ollama run hf.co/unsloth/Qwen3.6-35B-A3B-GGUF:Q4_K_M
+
+### What works
+1. Download model from HF
+2. Create Modelfile.txt
+  From D:\models\Qwen3.6-35B-A3B-UD-Q6_K.gguf
+  PARAMETER num_gpu 999
+  PARAMETER num_ctx 65535
+3. ollama create Qwen3.6-35B-A3B-UD-Q6_K.gguf -f Modelfile.txt
+4. ollama run Qwen3.6-35B-A3B-UD-Q6_K.gguf or just select the model from the drop down
