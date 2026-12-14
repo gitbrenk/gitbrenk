@@ -83,6 +83,7 @@ project/
 - Small commits with clear messages in Conventional Commits style (`feat: add login`).
 - Check `git status` before committing; don't commit generated files, `.env`, `node_modules/` or `.venv/`.
 - New projects get their own repo; don't add them to an existing unrelated repo.
+- Never use Github CI workflows
 
 ## Windows notes
 - My machine is Windows. Give PowerShell commands when commands are for me to run, and use forward slashes or `pathlib` in code.
